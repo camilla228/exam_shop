@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+    <link rel="icon" type="image/x-icon" href="{% static 'shop/Icon.ico' %}">
+    <meta charset="UTF-8">
+    <title>Магазин обуви</title>
+    <style>
+        /* Общий шрифт для всего сайта (по ТЗ — Times New Roman) */
+        body {
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        
+        /* Контейнер для всего содержимого */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        /* Навигационное меню */
+        nav {
+            background-color: #7FFF00;  /* Дополнительный фон по ТЗ */
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        nav a {
+            color: black;  /* Тёмный текст на светлом фоне */
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Стиль для товаров со скидкой больше 15% (по ТЗ) */
+        .sale {
+            background-color: #2E8B57;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        /* Стиль для обычного товара */
+        .product-item {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        
+        /* Кнопки */
+        button, .btn {
+            background-color: #00FA9A;  /* Акцент по ТЗ */
+            color: black;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;  /* Красный для удаления (оставляем) */
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+            <img src="{% static 'shop/logo.png' %}" alt="Логотип" style="height: 60px; width: auto;">
+            <h1 style="margin: 0;">ООО «Обувь»</h1>
+        </div>
+        <!-- НАВИГАЦИОННОЕ МЕНЮ -->
+        <nav>
+            <a href="{% url 'product_list' %}">Главная</a>
+            
+            {% if user.is_superuser %}
+                <a href="{% url 'product_create' %}">Добавить товар</a>
+                <a href="/admin/">Админка</a>
+            {% endif %}
+            
+            {% if user.is_authenticated %}
+                <span style="color: white;">Привет, {{ user.username }}</span>
+                <a href="{% url 'logout' %}">Выйти</a>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+            {% endif %}
+        </nav>
+        
+        <!-- СЮДА БУДЕТ ПОДСТАВЛЯТЬСЯ СОДЕРЖИМОЕ ДРУГИХ СТРАНИЦ -->
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

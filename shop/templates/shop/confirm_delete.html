@@ -1,0 +1,13 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h2>Вы уверены, что хотите удалить товар "{{ product.name }}"?</h2>
+
+<p>Это действие нельзя отменить.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" style="background-color: #dc3545;">Да, удалить</button>
+    <a href="{% url 'product_list' %}">Отмена</a>
+</form>
+{% endblock %}

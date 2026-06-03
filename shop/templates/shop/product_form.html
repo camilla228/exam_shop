@@ -1,0 +1,22 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h2>{{ title }}</h2>
+
+<!-- 
+    ВАЖНО! enctype="multipart/form-data" ОБЯЗАТЕЛЕН для загрузки фото!
+    Без этого фото не загрузится.
+-->
+<form method="post" enctype="multipart/form-data">
+    <!-- 
+        {% csrf_token %} ОБЯЗАТЕЛЕН в каждой POST-форме!
+        Без него Django выдаст ошибку 403.
+    -->
+    {% csrf_token %}
+    
+    {{ form.as_p }}
+    
+    <button type="submit">Сохранить</button>
+    <a href="{% url 'product_list' %}">Отмена</a>
+</form>
+{% endblock %}

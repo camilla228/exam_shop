@@ -1,0 +1,48 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h1>Каталог обуви</h1>
+
+{% if not user.is_authenticated %}
+    <p>Вы вошли как гость. <a href="{% url 'login' %}">Войдите</a> для дополнительных возможностей.</p>
+{% endif %}
+
+<div class="products">
+    {% for product in products %}
+        <!-- Если скидка > 15%, добавляем класс sale (зелёный фон) -->
+        <div class="product-item {% if product.discount > 15 %}sale{% endif %}">
+            <h3>{{ product.name }}</h3>
+            
+            <p>
+                <strong>Цена со скидкой:</strong> {{ product.final_price|floatformat:2 }} руб.
+            </p>
+            
+            {% if product.discount > 0 %}
+                <p>
+                    <small>Старая цена: {{ product.price }} руб.</small><br>
+                    <small>Скидка: {{ product.discount }}%</small>
+                </p>
+            {% endif %}
+            
+            <p><strong>Категория:</strong> {{ product.category.name }}</p>
+            
+            {% if product.photo %}
+                <img src="{{ product.photo.url }}" style="max-height: 150px;">
+            {% endif %}
+            
+            <!-- Кнопки для администратора -->
+            {% if user.is_superuser %}
+                <br><br>
+                <a href="{% url 'product_update' product.pk %}">✏️ Изменить</a>
+                <a href="{% url 'product_delete' product.pk %}" style="color: red;">🗑️ Удалить</a>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>Нет товаров. 
+        {% if user.is_superuser %}
+            <a href="{% url 'product_create' %}">Добавьте первый товар</a>
+        {% endif %}
+        </p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h2>Вход в систему</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <p>
+        <label>Имя пользователя:</label><br>
+        {{ form.username }}
+    </p>
+    <p>
+        <label>Пароль:</label><br>
+        {{ form.password }}
+    </p>
+    
+    <button type="submit">Войти</button>
+</form>
+
+<p><a href="{% url 'product_list' %}">Вернуться на главную</a></p>
+{% endblock %}
